@@ -6,6 +6,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddControllers();
 builder.Services.AddSingleton<IStorefrontService, StorefrontService>();
+builder.Services.AddControllers().AddDapr();
 
 var app = builder.Build();
 

@@ -13,13 +13,24 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PizzaStorefront", "PizzaSto
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PizzaWorkflow", "PizzaWorkflow\PizzaWorkflow.csproj", "{A0E3DCD7-5D2E-4EAC-B97F-0F079B2CBBBA}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Ekstra", "Ekstra", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+	ProjectSection(SolutionItems) = preProject
+		dapr.yaml = dapr.yaml
+		docker-compose.yml = docker-compose.yml
+		Endpoints.http = Endpoints.http
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "resources", "resources", "{F5C880C1-2241-4A3D-A112-4A35DB155367}"
+	ProjectSection(SolutionItems) = preProject
+		resources\pubsub.yaml = resources\pubsub.yaml
+		resources\statestore.yaml = resources\statestore.yaml
+		resources\subscription.yaml = resources\subscription.yaml
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
-	EndGlobalSection
-	GlobalSection(SolutionProperties) = preSolution
-		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{9CDDFCAB-DBDE-4D0D-A83F-0E741E58EA3F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
@@ -42,5 +53,11 @@ Global
 		{A0E3DCD7-5D2E-4EAC-B97F-0F079B2CBBBA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A0E3DCD7-5D2E-4EAC-B97F-0F079B2CBBBA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A0E3DCD7-5D2E-4EAC-B97F-0F079B2CBBBA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D15881AB-30B6-4A69-9B87-5035BBA935C7}
 	EndGlobalSection
 EndGlobal

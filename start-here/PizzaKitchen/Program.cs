@@ -6,6 +6,7 @@ builder.Services.AddControllers().AddDapr();
 builder.Services.AddSingleton<ICookService, CookService>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Services.AddControllers().AddDapr();
 
 var app = builder.Build();
 

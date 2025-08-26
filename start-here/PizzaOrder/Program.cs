@@ -6,6 +6,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddControllers();
 builder.Services.AddSingleton<IOrderStateService, OrderStateService>();
+builder.Services.AddControllers().AddDapr();
 
 var app = builder.Build();
 
