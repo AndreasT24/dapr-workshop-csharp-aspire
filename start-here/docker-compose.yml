@@ -1,6 +1,12 @@
 version: '3.9'
-
 services:
+  # Redis for state store and pub/sub
+  redis:
+    image: "redis:alpine"
+    ports:
+      - "6380:6379"  # Using 6380 to avoid port conflicts
+    networks:
+      - pizzanet
   pizzastorefront:
     image: ${DOCKER_REGISTRY-}pizzastorefront
     build:
@@ -8,24 +14,34 @@ services:
       dockerfile: PizzaStorefront/Dockerfile
     ports:
       - "8002:8080"
+    environment:
+      - DAPR_HTTP_ENDPOINT=http://pizzastorefront-dapr:3500
+      - DAPR_GRPC_ENDPOINT=http://pizzastorefront-dapr:50001
     networks:
       - pizzanet
-
+    depends_on:
+      - redis
+    
   pizzastorefront-dapr:
     image: "daprio/daprd:latest"
     command: [
       "./daprd",
       "-app-id", "pizza-storefront",
       "-app-port", "8080",
+      "--app-channel-address", "pizzastorefront",
+      "-dapr-http-port", "3500",
+      "-dapr-grpc-port", "50001",
       "--resources-path", "/components"
     ]
-    network_mode: "service:pizzastorefront"
+    ports:
+      - "3500:3500"
+    networks:
+      - pizzanet
     depends_on:
       - pizzastorefront
+      - redis
     volumes:
-      - ./start-here/resources:/components
-
-
+      - ./resources:/components
   pizzakitchen:
     image: ${DOCKER_REGISTRY-}pizzakitchen
     build:
@@ -33,24 +49,34 @@ services:
       dockerfile: PizzaKitchen/Dockerfile
     ports:
       - "8003:8080"
+    environment:
+      - DAPR_HTTP_ENDPOINT=http://pizzakitchen-dapr:3501
+      - DAPR_GRPC_ENDPOINT=http://pizzakitchen-dapr:50002
     networks:
       - pizzanet
-
+    depends_on:
+      - redis
+    
   pizzakitchen-dapr:
     image: "daprio/daprd:latest"
     command: [
       "./daprd",
       "-app-id", "pizza-kitchen",
       "-app-port", "8080",
+      "--app-channel-address", "pizzakitchen",
+      "-dapr-http-port", "3501",
+      "-dapr-grpc-port", "50002",
       "--resources-path", "/components"
     ]
-    network_mode: "service:pizzakitchen"
+    ports:
+      - "3501:3501"
+    networks:
+      - pizzanet
     depends_on:
       - pizzakitchen
+      - redis
     volumes:
-      - ./start-here/resources:/components
-
-
+      - ./resources:/components
   pizzadelivery:
     image: ${DOCKER_REGISTRY-}pizzadelivery
     build:
@@ -58,24 +84,69 @@ services:
       dockerfile: PizzaDelivery/Dockerfile
     ports:
       - "8004:8080"
+    environment:
+      - DAPR_HTTP_ENDPOINT=http://pizzadelivery-dapr:3502
+      - DAPR_GRPC_ENDPOINT=http://pizzadelivery-dapr:50003
     networks:
       - pizzanet
-
+    depends_on:
+      - redis
+    
   pizzadelivery-dapr:
     image: "daprio/daprd:latest"
     command: [
       "./daprd",
       "-app-id", "pizza-delivery",
       "-app-port", "8080",
+      "--app-channel-address", "pizzadelivery",
+      "-dapr-http-port", "3502",
+      "-dapr-grpc-port", "50003",
       "--resources-path", "/components"
     ]
-    network_mode: "service:pizzadelivery"
+    ports:
+      - "3502:3502"
+    networks:
+      - pizzanet
     depends_on:
       - pizzadelivery
+      - redis
     volumes:
-      - ./start-here/resources:/components
-
-
+      - ./resources:/components
+  pizzaorder:
+    image: ${DOCKER_REGISTRY-}pizzaorder
+    build:
+      context: .
+      dockerfile: PizzaOrder/Dockerfile
+    ports:
+      - "8001:8080"
+    environment:
+      - DAPR_HTTP_ENDPOINT=http://pizzaorder-dapr:3503
+      - DAPR_GRPC_ENDPOINT=http://pizzaorder-dapr:50004
+    networks:
+      - pizzanet
+    depends_on:
+      - redis
+    
+  pizzaorder-dapr:
+    image: "daprio/daprd:latest"
+    command: [
+      "./daprd",
+      "-app-id", "pizza-order",
+      "-app-port", "8080",
+      "--app-channel-address", "pizzaorder",
+      "-dapr-http-port", "3503",
+      "-dapr-grpc-port", "50004",
+      "--resources-path", "/components"
+    ]
+    ports:
+      - "3503:3503"
+    networks:
+      - pizzanet
+    depends_on:
+      - pizzaorder
+      - redis
+    volumes:
+      - ./resources:/components
 networks:
   pizzanet:
     driver: bridge
